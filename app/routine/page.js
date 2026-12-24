@@ -3,11 +3,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
-const SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+// The week starts on Saturday (Day 1) and Friday is the rest day.
+const SHORT = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 
 function todayDay() {
-  const d = new Date().getDay(); // 0 = Sunday
-  return d === 0 ? 7 : d;
+  // getDay(): Sun=0 ... Fri=5, Sat=6  ->  Sat=1, Sun=2 ... Thu=6, Fri=7
+  return ((new Date().getDay() + 1) % 7) + 1;
 }
 
 export default function RoutinePage() {

@@ -7,15 +7,15 @@ import ExerciseImage from "@/components/ExerciseImage";
 import VoiceButton from "@/components/VoiceButton";
 import { CheckIcon, ClockIcon, FlameIcon, LayersIcon } from "@/components/Icons";
 
-const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEK = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 
 function weekDays() {
   const now = new Date();
-  const monday = new Date(now);
-  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const start = new Date(now); // week starts on Saturday
+  start.setDate(now.getDate() - ((now.getDay() + 1) % 7));
   return WEEK.map((label, i) => {
-    const d = new Date(monday);
-    d.setDate(monday.getDate() + i);
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
     return { label, key: dateKey(d), today: dateKey(d) === dateKey(now) };
   });
 }
