@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d1015;
+  --color-card: #12161d;
+  --color-card2: #181d27;
+  --color-line: #222834;
+  --color-lime: #c6ff00;
+  --color-muted: #8b93a1;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html { background: var(--color-bg); }
+body {
+  background: var(--color-bg);
+  color: #f2f2f2;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+::selection { background: var(--color-lime); color: #000; }
+
+@keyframes dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.dot { animation: dot 1.2s infinite; }
+.dot:nth-child(2) { animation-delay: .15s; }
+.dot:nth-child(3) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; opacity: .7; } }
+
+/* First-load splash screen */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  background: #0d1015;
+  animation: splashOut 0.45s ease 1.4s forwards;
+}
+.splash-bar { width: 170px; height: 3px; overflow: hidden; border-radius: 99px; background: #262626; }
+.splash-bar span { display: block; height: 100%; width: 0; background: var(--color-lime); animation: splashLoad 1.4s ease-in-out forwards; }
+.splash-logo { animation: splashPulse 1s ease-in-out infinite; }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+@keyframes splashLoad { to { width: 100%; } }
+@keyframes splashPulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) {
+  .splash { animation-delay: 0.5s; }
+  .splash-logo { animation: none; }
+  .splash-bar span { animation-duration: 0.5s; }
+}
