@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { defaults, minutes } from "@/lib/defaults";
-import ExerciseImage from "@/components/ExerciseImage";
+import ExerciseMedia from "@/components/ExerciseMedia";
 import VoiceButton from "@/components/VoiceButton";
 import { BookmarkIcon, CheckIcon } from "@/components/Icons";
 
@@ -63,7 +63,7 @@ export default function ExercisePage() {
       </Link>
 
       <div className="mt-5 grid gap-8 md:grid-cols-2">
-        <ExerciseImage images={ex.images} alt={ex.name} className="aspect-[4/5] w-full rounded-2xl border border-line" />
+        <ExerciseMedia ex={ex} className="aspect-[4/5] w-full rounded-2xl border border-line" />
 
         <div>
           <h1 className="text-4xl font-bold sm:text-5xl">{ex.name}</h1>
