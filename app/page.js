@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { useStore } from "@/lib/store";
 import { minutes } from "@/lib/defaults";
 import ExerciseCard from "@/components/ExerciseCard";
-import ExerciseImage from "@/components/ExerciseImage";
+import HeroLifter from "@/components/HeroLifter";
+import HeroFx from "@/components/HeroFx";
 
 const BODY_PARTS = ["Chest", "Biceps", "Back", "Triceps", "Shoulders", "Abs", "Legs"];
 const SORTS = [
@@ -14,7 +15,7 @@ const SORTS = [
 ];
 
 export default function WorkoutsPage() {
-  const { exercises, exError, reload, byId } = useStore();
+  const { exercises, exError, reload } = useStore();
   const [q, setQ] = useState("");
   const [part, setPart] = useState("");
   const [sort, setSort] = useState("featured");
@@ -30,12 +31,11 @@ export default function WorkoutsPage() {
     return r;
   }, [exercises, q, part, sort]);
 
-  const hero = byId["barbell-bench-press"];
-
   return (
     <div>
-      <section className="grid items-center gap-6 rounded-3xl border border-line bg-card p-6 sm:p-10 md:grid-cols-[1.3fr_1fr]">
-        <div>
+      <section className="relative grid items-center gap-6 overflow-hidden rounded-3xl border border-line bg-card p-6 sm:p-10 md:grid-cols-[1.3fr_1fr]">
+        <HeroFx />
+        <div className="relative z-10">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-lime">Workout library</p>
           <h1 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-6xl">
             Train with intent.
@@ -53,12 +53,8 @@ export default function WorkoutsPage() {
             Browse workouts
           </a>
         </div>
-        <div className="mx-auto w-full max-w-sm">
-          {hero ? (
-            <ExerciseImage images={hero.images} alt={hero.name} className="aspect-square w-full rounded-2xl" />
-          ) : (
-            <div className="aspect-square w-full animate-pulse rounded-2xl bg-card2" />
-          )}
+        <div className="relative z-10 mx-auto w-full max-w-sm">
+          <HeroLifter className="w-full" />
         </div>
       </section>
 

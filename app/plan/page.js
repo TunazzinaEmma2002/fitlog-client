@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PLAN_CAP, dateKey, useStore } from "@/lib/store";
 import { defaults, minutes } from "@/lib/defaults";
 import ExerciseImage from "@/components/ExerciseImage";
+import VoiceButton from "@/components/VoiceButton";
 import { CheckIcon, ClockIcon, FlameIcon, LayersIcon } from "@/components/Icons";
 
 const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -163,6 +164,9 @@ export default function PlanPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2">
+                {tab === "today" && (
+                  <VoiceButton ex={e} label="Start round" intro="Round starts now. Get ready." className="!rounded-full !px-4 !py-2" />
+                )}
                 <Link href={`/exercise/${e.id}`} className="rounded-full border border-line px-4 py-2 text-sm hover:border-lime">
                   View Details
                 </Link>

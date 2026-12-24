@@ -52,3 +52,79 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.
   .splash-logo { animation: none; }
   .splash-bar span { animation-duration: 0.5s; }
 }
+
+/* Electric click effect */
+.bolt {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 6px #c6ff00) drop-shadow(0 0 14px #c6ff00);
+  animation: boltFlicker 0.6s steps(1, end) forwards;
+}
+@keyframes boltFlicker {
+  0% { opacity: 0; scale: 0.4; rotate: -12deg; }
+  12% { opacity: 1; scale: 1; }
+  28% { opacity: 0.15; }
+  42% { opacity: 1; scale: 1.25; rotate: 8deg; }
+  58% { opacity: 0.1; }
+  72% { opacity: 0.9; scale: 1.1; }
+  100% { opacity: 0; scale: 1.5; }
+}
+.fx-flash { animation: btnFlash 0.6s steps(1, end); }
+@keyframes btnFlash {
+  0% { box-shadow: 0 0 0 0 rgba(198, 255, 0, 0); }
+  15% { box-shadow: 0 0 18px 3px rgba(198, 255, 0, 0.85); }
+  35% { box-shadow: 0 0 4px 0 rgba(198, 255, 0, 0.2); }
+  55% { box-shadow: 0 0 16px 2px rgba(198, 255, 0, 0.7); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 255, 0, 0); }
+}
+
+/* Hero background animation */
+.hero-plate { opacity: 0.07; animation: heroSpin 50s linear infinite; }
+.hero-float { opacity: 0; animation: heroFloat linear infinite; }
+.hero-spark { opacity: 0; animation: heroSpark ease-in infinite; box-shadow: 0 0 8px #c6ff00; }
+.hero-ecg { stroke-dasharray: 130 870; filter: drop-shadow(0 0 5px #c6ff00); animation: heroEcg 4.5s linear infinite; }
+@keyframes heroSpin { to { transform: rotate(360deg); } }
+@keyframes heroFloat {
+  0% { transform: translateY(40px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.16; }
+  85% { opacity: 0.12; }
+  100% { transform: translateY(-420px) rotate(200deg); opacity: 0; }
+}
+@keyframes heroSpark {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-340px); opacity: 0; }
+}
+@keyframes heroEcg { from { stroke-dashoffset: 130; } to { stroke-dashoffset: -870; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-plate, .hero-float, .hero-spark, .hero-ecg { animation: none; }
+  .hero-float, .hero-spark { opacity: 0.1; }
+  .hero-ecg { stroke-dasharray: none; opacity: 0.4; }
+}
+
+/* Cartoon lifter in the hero */
+.lifter-bounce { animation: lifterBounce 3.2s ease-in-out infinite; }
+.lifter-forearm { animation: lifterCurl 3.2s ease-in-out infinite; }
+.lifter-left { --a: -150deg; }
+.lifter-right { --a: 150deg; animation-delay: 1.6s; }
+.lifter-eyes { animation: lifterBlink 4s infinite; }
+.lifter-sweat { animation: lifterSweat 3.2s ease-in infinite; }
+.lifter-glow { animation: lifterGlow 3.2s ease-in-out infinite; transform-origin: 200px 215px; }
+.lifter-plus { opacity: 0; }
+.lifter-plus-l { animation: lifterPlus 3.2s ease-out infinite; animation-delay: 0.5s; }
+.lifter-plus-r { animation: lifterPlus 3.2s ease-out infinite; animation-delay: 2.1s; }
+@keyframes lifterCurl {
+  0%, 8% { transform: rotate(0deg); }
+  35%, 45% { transform: rotate(var(--a)); }
+  75%, 100% { transform: rotate(0deg); }
+}
+@keyframes lifterBounce { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-5px); } 50% { transform: translateY(0); } }
+@keyframes lifterBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes lifterSweat { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
+@keyframes lifterGlow { 0%, 100% { transform: scale(0.96); opacity: 0.8; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes lifterPlus { 0% { transform: translateY(14px); opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lifter-bounce, .lifter-forearm, .lifter-eyes, .lifter-sweat, .lifter-glow, .lifter-plus { animation: none; }
+}

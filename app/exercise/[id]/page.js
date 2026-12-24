@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { defaults, minutes } from "@/lib/defaults";
 import ExerciseImage from "@/components/ExerciseImage";
+import VoiceButton from "@/components/VoiceButton";
 import { BookmarkIcon, CheckIcon } from "@/components/Icons";
 
 export default function ExercisePage() {
@@ -119,6 +120,7 @@ export default function ExercisePage() {
             >
               <BookmarkIcon /> {isSaved ? "Saved" : "Save for later"}
             </button>
+            <VoiceButton ex={ex} />
           </div>
         </div>
       </div>

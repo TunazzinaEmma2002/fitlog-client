@@ -3,6 +3,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Toast from "@/components/Toast";
 import Splash from "@/components/Splash";
+import ClickFx from "@/components/ClickFx";
 import { StoreProvider } from "@/lib/store";
 
 export const metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
           <main className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:pt-10">{children}</main>
           <Footer />
           <Toast />
+          <ClickFx />
         </StoreProvider>
       </body>
     </html>
