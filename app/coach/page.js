@@ -9,6 +9,34 @@ const SUGGESTIONS = [
   "Din e koto protein lagbe? Bangladeshi food diye plan dao",
 ];
 
+// Turns **bold** and "* bullet" lines from the AI into clean text (no raw symbols).
+function inline(t) {
+  return t.split(/(\*\*[^*]+\*\*)/g).map((p, i) =>
+    p.startsWith("**") && p.endsWith("**") ? (
+      <strong key={i} className="font-semibold text-white">
+        {p.slice(2, -2)}
+      </strong>
+    ) : (
+      p
+    )
+  );
+}
+
+function Rich({ text }) {
+  return text.split("\n").map((l, i) => {
+    const m = l.match(/^\s*[*-]\s+(.*)/);
+    if (m)
+      return (
+        <div key={i} className="flex gap-2">
+          <span className="text-lime">•</span>
+          <span>{inline(m[1])}</span>
+        </div>
+      );
+    if (!l.trim()) return <div key={i} className="h-2" />;
+    return <p key={i}>{inline(l)}</p>;
+  });
+}
+
 export default function CoachPage() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -81,7 +109,7 @@ export default function CoachPage() {
                   : "border border-line bg-card text-[#e6e6e6]"
               }`}
             >
-              {m.text}
+              {m.role === "model" ? <Rich text={m.text} /> : m.text}
             </div>
           </div>
         ))}
